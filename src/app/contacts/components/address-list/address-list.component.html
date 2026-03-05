@@ -1,0 +1,64 @@
+<div class="address-list">
+  <div class="address-list-header">
+    <h4>Addresses</h4>
+    <button type="button" class="btn btn-sm btn-add" (click)="addAddress()" *ngIf="!readonly">
+      + Add Address
+    </button>
+  </div>
+
+  <div class="address-item" *ngFor="let address of addresses; let i = index"
+       [class.expanded]="expandedIndex === i"
+       [class.primary]="address.isPrimary">
+    <div class="address-header" (click)="toggleExpand(i)">
+      <span class="address-label">
+        <span class="primary-badge" *ngIf="address.isPrimary">Primary</span>
+        {{ getAddressLabel(address, i) }}
+      </span>
+      <span class="expand-icon">{{ expandedIndex === i ? '▼' : '▶' }}</span>
+    </div>
+
+    <div class="address-body" *ngIf="expandedIndex === i">
+      <div class="form-group">
+        <label>Address Line 1</label>
+        <input [value]="address.addressLine1" (input)="updateField(i, 'addressLine1', $event.target.value)"
+               [readonly]="readonly" />
+      </div>
+      <div class="form-group">
+        <label>Address Line 2</label>
+        <input [value]="address.addressLine2 || ''" (input)="updateField(i, 'addressLine2', $event.target.value)"
+               [readonly]="readonly" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>City</label>
+          <input [value]="address.city" (input)="updateField(i, 'city', $event.target.value)"
+                 [readonly]="readonly" />
+        </div>
+        <div class="form-group">
+          <label>State</label>
+          <input [value]="address.state || ''" (input)="updateField(i, 'state', $event.target.value)"
+                 [readonly]="readonly" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Postal Code</label>
+          <input [value]="address.postalCode || ''" (input)="updateField(i, 'postalCode', $event.target.value)"
+                 [readonly]="readonly" />
+        </div>
+        <div class="form-group">
+          <label>Country</label>
+          <input [value]="address.country" (input)="updateField(i, 'country', $event.target.value)"
+                 [readonly]="readonly" />
+        </div>
+      </div>
+      <div class="address-actions" *ngIf="!readonly">
+        <button type="button" class="btn btn-sm btn-primary-action" (click)="setPrimary(i)"
+                *ngIf="!address.isPrimary">Set as Primary</button>
+        <button type="button" class="btn btn-sm btn-danger" (click)="removeAddress(i)">Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="empty-message" *ngIf="addresses.length === 0">No addresses added yet.</p>
+</div>

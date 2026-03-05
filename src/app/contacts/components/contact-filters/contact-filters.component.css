@@ -1,0 +1,72 @@
+.contact-filters {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 16px 20px;
+  flex-wrap: wrap;
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 2px solid var(--border-light);
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filter-search {
+  min-width: 220px;
+  flex: 1;
+}
+
+.filter-spacer {
+  flex: 0;
+}
+
+.filter-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--sky-600);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.btn-search {
+  padding: 8px 18px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--btn-primary-bg);
+  color: #fff;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px var(--btn-primary-shadow);
+  white-space: nowrap;
+  margin-top: 18px;
+}
+.btn-search:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.btn-refresh {
+  padding: 8px 14px;
+  border: 2px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--sky-500);
+  transition: all 0.25s ease;
+}
+
+.btn-refresh:hover {
+  background: var(--sky-50);
+  border-color: var(--sky-300);
+  transform: rotate(90deg);
+  color: var(--sky-600);
+}

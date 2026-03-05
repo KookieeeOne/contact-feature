@@ -1,0 +1,211 @@
+<div class="contact-form">
+  <form [formGroup]="form" (ngSubmit)="submit()">
+
+    <!-- Top Bar: Type + Roles -->
+    <div class="form-top-bar">
+      <div class="form-group form-group-type">
+        <label>Contact Type</label>
+        <select [value]="contactType" (change)="handleTypeChange($event.target.value)" [disabled]="isReadOnly">
+          <option *ngFor="let t of typeOptions" [value]="t">{{ t | titlecase }}</option>
+        </select>
+      </div>
+      <div class="form-group checkbox-group-inline">
+        <label><input type="checkbox" formControlName="isCustomer" [attr.disabled]="isReadOnly ? '' : null" /> Customer</label>
+        <label><input type="checkbox" formControlName="isSupplier" [attr.disabled]="isReadOnly ? '' : null" /> Supplier</label>
+      </div>
+      <div class="form-group form-group-status" *ngIf="mode === 'edit'">
+        <span class="status-pill" [class.active]="contact?.isActive" [class.inactive]="!contact?.isActive">
+          {{ contact?.isActive ? '● Active' : '○ Inactive' }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Two Column Layout -->
+    <div class="form-columns">
+
+      <!-- LEFT COLUMN -->
+      <div class="form-col">
+        <div class="form-section-title">🧑 Personal Info</div>
+
+        <div class="form-row" *ngIf="isFieldVisible('firstName')">
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input id="firstName" formControlName="firstName" (input)="onNameFieldChange()" [readonly]="isReadOnly" />
+            <span class="error-message" *ngIf="getFieldError('firstName')">{{ getFieldError('firstName') }}</span>
+          </div>
+          <div class="form-group" *ngIf="isFieldVisible('lastName')">
+            <label for="lastName">Last Name</label>
+            <input id="lastName" formControlName="lastName" (input)="onNameFieldChange()" [readonly]="isReadOnly" />
+            <span class="error-message" *ngIf="getFieldError('lastName')">{{ getFieldError('lastName') }}</span>
+          </div>
+        </div>
+
+        <div class="form-group" *ngIf="isFieldVisible('name')">
+          <label for="name">Business Name</label>
+          <input id="name" formControlName="name" [readonly]="isReadOnly" />
+          <span class="error-message" *ngIf="getFieldError('name')">{{ getFieldError('name') }}</span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group" *ngIf="isFieldVisible('displayName')">
+            <label for="displayName">Display Name</label>
+            <input id="displayName" formControlName="displayName" (input)="handleDisplayNameInput()" [readonly]="isReadOnly" />
+            <span class="error-message" *ngIf="getFieldError('displayName')">{{ getFieldError('displayName') }}</span>
+          </div>
+          <div class="form-group">
+            <label for="title">Title / Position</label>
+            <input id="title" formControlName="title" [readonly]="isReadOnly" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="department">Department</label>
+            <input id="department" formControlName="department" [readonly]="isReadOnly" />
+          </div>
+          <div class="form-group">
+            <label for="industry">Industry</label>
+            <select id="industry" formControlName="industry" [attr.disabled]="isReadOnly ? '' : null">
+              <option value="">-- Select --</option>
+              <option value="technology">Technology</option>
+              <option value="finance">Finance & Banking</option>
+              <option value="healthcare">Healthcare</option>
+              <option value="education">Education</option>
+              <option value="manufacturing">Manufacturing</option>
+              <option value="retail">Retail</option>
+              <option value="construction">Construction</option>
+              <option value="food">Food & Beverage</option>
+              <option value="logistics">Logistics</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-section-title">📧 Contact Details</div>
+
+        <div class="form-row">
+          <div class="form-group" *ngIf="isFieldVisible('email')">
+            <label for="email">Email</label>
+            <input id="email" formControlName="email" type="email" [readonly]="isReadOnly" />
+            <span class="error-message" *ngIf="getFieldError('email')">{{ getFieldError('email') }}</span>
+          </div>
+          <div class="form-group" *ngIf="isFieldVisible('phone')">
+            <label for="phone">Phone</label>
+            <input id="phone" formControlName="phone" type="tel" [readonly]="isReadOnly" />
+            <span class="error-message" *ngIf="getFieldError('phone')">{{ getFieldError('phone') }}</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="mobile">Mobile</label>
+            <input id="mobile" formControlName="mobile" type="tel" [readonly]="isReadOnly" />
+          </div>
+          <div class="form-group">
+            <label for="fax">Fax</label>
+            <input id="fax" formControlName="fax" type="tel" [readonly]="isReadOnly" />
+          </div>
+        </div>
+
+        <div class="form-group" *ngIf="isFieldVisible('website')">
+          <label for="website">Website</label>
+          <input id="website" formControlName="website" [readonly]="isReadOnly" />
+          <span class="error-message" *ngIf="getFieldError('website')">{{ getFieldError('website') }}</span>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="form-col">
+        <div class="form-section-title">🏢 Business Info</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="taxNumber">Tax Number</label>
+            <input id="taxNumber" formControlName="taxNumber" [readonly]="isReadOnly" />
+          </div>
+          <div class="form-group">
+            <label for="registrationNumber">Registration No.</label>
+            <input id="registrationNumber" formControlName="registrationNumber" [readonly]="isReadOnly" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="currency">Currency</label>
+            <select id="currency" formControlName="currency" [attr.disabled]="isReadOnly ? '' : null">
+              <option value="">-- Select --</option>
+              <option value="MYR">MYR - Malaysian Ringgit</option>
+              <option value="USD">USD - US Dollar</option>
+              <option value="EUR">EUR - Euro</option>
+              <option value="GBP">GBP - British Pound</option>
+              <option value="SGD">SGD - Singapore Dollar</option>
+              <option value="JPY">JPY - Japanese Yen</option>
+              <option value="AUD">AUD - Australian Dollar</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="paymentTerms">Payment Terms</label>
+            <select id="paymentTerms" formControlName="paymentTerms" [attr.disabled]="isReadOnly ? '' : null">
+              <option value="">-- Select --</option>
+              <option value="immediate">Immediate</option>
+              <option value="net7">Net 7 Days</option>
+              <option value="net14">Net 14 Days</option>
+              <option value="net30">Net 30 Days</option>
+              <option value="net60">Net 60 Days</option>
+              <option value="net90">Net 90 Days</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="creditLimit">Credit Limit</label>
+            <input id="creditLimit" formControlName="creditLimit" type="number" [readonly]="isReadOnly" />
+          </div>
+          <div class="form-group">
+            <label for="accountCode">Account Code</label>
+            <input id="accountCode" formControlName="accountCode" [readonly]="isReadOnly" />
+          </div>
+        </div>
+
+        <div class="form-section-title">🏦 Bank Details</div>
+
+        <div class="form-group">
+          <label for="bankName">Bank Name</label>
+          <input id="bankName" formControlName="bankName" [readonly]="isReadOnly" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bankAccountName">Account Name</label>
+            <input id="bankAccountName" formControlName="bankAccountName" [readonly]="isReadOnly" />
+          </div>
+          <div class="form-group">
+            <label for="bankAccountNumber">Account Number</label>
+            <input id="bankAccountNumber" formControlName="bankAccountNumber" [readonly]="isReadOnly" />
+          </div>
+        </div>
+
+        <div class="form-section-title">📝 Notes</div>
+        <div class="form-group">
+          <textarea id="notes" formControlName="notes" rows="4" [readonly]="isReadOnly"></textarea>
+        </div>
+
+        <div class="form-section-title">⚡ Settings</div>
+        <div class="form-row">
+          <div class="form-group checkbox-group-block">
+            <label><input type="checkbox" formControlName="sendETransaction" [attr.disabled]="isReadOnly ? '' : null" /> Send e-Transaction</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="form-actions" *ngIf="!isReadOnly">
+      <button type="submit" class="btn btn-primary">{{ mode === 'create' ? '✨ Create Contact' : '💾 Save Changes' }}</button>
+      <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+    </div>
+    <div class="form-actions" *ngIf="isReadOnly">
+      <button type="button" class="btn btn-secondary" (click)="cancel()">← Back to List</button>
+    </div>
+  </form>
+</div>

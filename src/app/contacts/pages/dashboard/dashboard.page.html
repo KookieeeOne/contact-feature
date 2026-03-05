@@ -1,0 +1,74 @@
+<div class="dashboard-page">
+  <div class="page-header">
+    <div class="page-title-row">
+      <span class="theme-mascot" *ngIf="themeService.currentTheme === 'pastel'">🌈</span>
+      <span class="theme-mascot" *ngIf="themeService.currentTheme === 'royal'">👑</span>
+      <span class="theme-mascot" *ngIf="themeService.currentTheme === 'food'">🍕</span>
+      <span class="theme-mascot" *ngIf="themeService.currentTheme === 'nature'">🌿</span>
+      <span class="theme-mascot" *ngIf="themeService.currentTheme === 'zoo'">🦁</span>
+      <span class="theme-mascot" *ngIf="themeService.currentTheme === 'dino'">🦕</span>
+      <h2>Dashboard</h2>
+    </div>
+    <button class="btn btn-primary" (click)="goToContacts()">📋 View Contacts</button>
+  </div>
+
+  <div class="loading-state" *ngIf="loading">Loading dashboard...</div>
+
+  <div class="dashboard-grid" *ngIf="!loading">
+    <div class="stat-card card-total">
+      <div class="stat-icon">👥</div>
+      <div class="stat-info">
+        <div class="stat-value">{{ totalContacts }}</div>
+        <div class="stat-label">Total Contacts</div>
+      </div>
+    </div>
+
+    <div class="stat-card card-active">
+      <div class="stat-icon">✅</div>
+      <div class="stat-info">
+        <div class="stat-value">{{ activeContacts }}</div>
+        <div class="stat-label">Active</div>
+      </div>
+    </div>
+
+    <div class="stat-card card-inactive">
+      <div class="stat-icon">⏸️</div>
+      <div class="stat-info">
+        <div class="stat-value">{{ inactiveContacts }}</div>
+        <div class="stat-label">Inactive</div>
+      </div>
+    </div>
+
+    <div class="stat-card card-customer">
+      <div class="stat-icon">🛒</div>
+      <div class="stat-info">
+        <div class="stat-value">{{ customers }}</div>
+        <div class="stat-label">Customers</div>
+      </div>
+    </div>
+
+    <div class="stat-card card-supplier">
+      <div class="stat-icon">📦</div>
+      <div class="stat-info">
+        <div class="stat-value">{{ suppliers }}</div>
+        <div class="stat-label">Suppliers</div>
+      </div>
+    </div>
+
+    <div class="stat-card card-individual">
+      <div class="stat-icon">👤</div>
+      <div class="stat-info">
+        <div class="stat-value">{{ individuals }}</div>
+        <div class="stat-label">Individuals</div>
+      </div>
+    </div>
+
+    <div class="stat-card card-business">
+      <div class="stat-icon">🏢</div>
+      <div class="stat-info">
+        <div class="stat-value">{{ businesses }}</div>
+        <div class="stat-label">Businesses</div>
+      </div>
+    </div>
+  </div>
+</div>

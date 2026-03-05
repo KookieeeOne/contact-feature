@@ -1,0 +1,54 @@
+<div class="contact-filters">
+  <div class="filter-group">
+    <label class="filter-label">Role</label>
+    <dx-select-box
+      [items]="roleOptions"
+      displayExpr="label"
+      valueExpr="value"
+      [value]="filters.role"
+      (onValueChanged)="onRoleChange($event.value)">
+    </dx-select-box>
+  </div>
+
+  <div class="filter-group">
+    <label class="filter-label">Type</label>
+    <dx-select-box
+      [items]="typeOptions"
+      displayExpr="label"
+      valueExpr="value"
+      [value]="filters.contactType || 'all'"
+      (onValueChanged)="onTypeChange($event.value)">
+    </dx-select-box>
+  </div>
+
+  <div class="filter-group filter-search">
+    <label class="filter-label">Search</label>
+    <dx-text-box
+      [value]="filters.search"
+      placeholder="Search by name..."
+      (onValueChanged)="onSearchInput($event.value)"
+      (onKeyDown)="onSearchKeyDown($event.event)"
+      [showClearButton]="true">
+    </dx-text-box>
+  </div>
+
+  <div class="filter-group">
+    <button class="btn-search" (click)="search()">🔍 Search</button>
+  </div>
+
+  <div class="filter-spacer"></div>
+
+  <div class="filter-group">
+    <label class="filter-label">Include Inactive</label>
+    <dx-switch
+      [value]="filters.includeInactive"
+      (onValueChanged)="onInactiveToggle($event.value)">
+    </dx-switch>
+  </div>
+
+  <div class="filter-group">
+    <button class="btn-refresh" (click)="refresh()" title="Refresh">
+      &#x21bb;
+    </button>
+  </div>
+</div>

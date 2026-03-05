@@ -1,0 +1,329 @@
+/* ═══════════════════════════════════════════════════════════════
+   THEME: Pastel (Default — Kid-Friendly Rainbow)
+   ═══════════════════════════════════════════════════════════════ */
+:root, [data-theme="pastel"] {
+  --sky-50: #f0f9ff;  --sky-100: #e0f2fe;  --sky-200: #bae6fd;
+  --sky-300: #7dd3fc;  --sky-400: #38bdf8;  --sky-500: #0ea5e9;  --sky-600: #0284c7;
+  --mint-50: #f0fdf4;  --mint-100: #dcfce7;  --mint-200: #bbf7d0;
+  --mint-300: #86efac;  --mint-400: #4ade80;
+  --lavender-50: #f5f3ff;  --lavender-100: #ede9fe;  --lavender-200: #ddd6fe;
+  --lavender-300: #c4b5fd;  --lavender-400: #a78bfa;
+  --peach-50: #fffbeb;  --peach-100: #fef3c7;  --peach-200: #fde68a;  --peach-300: #fcd34d;
+  --coral-50: #fff7ed;  --coral-100: #ffedd5;  --coral-200: #fed7aa;
+  --text-primary: #1e293b;  --text-secondary: #475569;  --text-muted: #94a3b8;
+  --bg-body: linear-gradient(160deg, #f0f9ff 0%, #f5f3ff 40%, #f0fdf4 70%, #fffbeb 100%);
+  --bg-card: #ffffff;  --bg-hover: #f0f9ff;
+  --border-light: #e2e8f0;  --border-accent: #bae6fd;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.07);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.1);
+  --radius-sm: 10px;  --radius-md: 14px;  --radius-lg: 18px;
+  --accent-gradient: linear-gradient(135deg, #38bdf8, #a78bfa);
+  --header-gradient: linear-gradient(135deg, #e0f2fe, #ede9fe);
+  --header-border: #7dd3fc;
+  --checkbox-accent: #0ea5e9;
+  --btn-primary-bg: linear-gradient(135deg, #38bdf8, #a78bfa);
+  --btn-primary-shadow: rgba(14,165,233,0.25);
+  --btn-danger-bg: linear-gradient(135deg, #f87171, #fb923c);
+  --section-title-color: #0284c7;
+  --section-border: #e0f2fe;
+  --input-focus-border: #38bdf8;
+  --input-focus-shadow: rgba(56,189,248,0.15);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   THEME: Royal (Girly — Royal Pink & Purple)
+   Soft pinks, lilac, gold accents, fairy-tale elegance
+   ═══════════════════════════════════════════════════════════════ */
+[data-theme="royal"] {
+  --sky-50: #fdf2f8;  --sky-100: #fce7f3;  --sky-200: #fbcfe8;
+  --sky-300: #f9a8d4;  --sky-400: #f472b6;  --sky-500: #ec4899;  --sky-600: #db2777;
+  --mint-50: #faf5ff;  --mint-100: #f3e8ff;  --mint-200: #e9d5ff;
+  --mint-300: #d8b4fe;  --mint-400: #c084fc;
+  --lavender-50: #fdf4ff;  --lavender-100: #fae8ff;  --lavender-200: #f5d0fe;
+  --lavender-300: #e879f9;  --lavender-400: #d946ef;
+  --peach-50: #fffbeb;  --peach-100: #fef3c7;  --peach-200: #fde68a;  --peach-300: #fcd34d;
+  --coral-50: #fff1f2;  --coral-100: #ffe4e6;  --coral-200: #fecdd3;
+  --text-primary: #4a1942;  --text-secondary: #6b2163;  --text-muted: #a855a0;
+  --bg-body: linear-gradient(160deg, #fdf2f8 0%, #faf5ff 35%, #fce7f3 65%, #f3e8ff 100%);
+  --bg-card: #fffafd;  --bg-hover: #fdf2f8;
+  --border-light: #f9a8d4;  --border-accent: #f472b6;
+  --shadow-sm: 0 1px 3px rgba(236,72,153,0.06);
+  --shadow-md: 0 4px 12px rgba(236,72,153,0.1);
+  --shadow-lg: 0 8px 24px rgba(236,72,153,0.14);
+  --radius-sm: 12px;  --radius-md: 16px;  --radius-lg: 20px;
+  --accent-gradient: linear-gradient(135deg, #ec4899, #d946ef);
+  --header-gradient: linear-gradient(135deg, #fce7f3, #fae8ff);
+  --header-border: #f472b6;
+  --checkbox-accent: #ec4899;
+  --btn-primary-bg: linear-gradient(135deg, #ec4899, #d946ef);
+  --btn-primary-shadow: rgba(236,72,153,0.25);
+  --btn-danger-bg: linear-gradient(135deg, #ef4444, #f97316);
+  --section-title-color: #db2777;
+  --section-border: #fce7f3;
+  --input-focus-border: #f472b6;
+  --input-focus-shadow: rgba(244,114,182,0.15);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   THEME: Food (Warm Kitchen — Appetizing Colors)
+   Warm orange, tomato red, butter yellow, fresh green
+   ═══════════════════════════════════════════════════════════════ */
+[data-theme="food"] {
+  --sky-50: #fff7ed;  --sky-100: #ffedd5;  --sky-200: #fed7aa;
+  --sky-300: #fdba74;  --sky-400: #fb923c;  --sky-500: #f97316;  --sky-600: #ea580c;
+  --mint-50: #fef2f2;  --mint-100: #fee2e2;  --mint-200: #fecaca;
+  --mint-300: #fca5a5;  --mint-400: #ef4444;
+  --lavender-50: #fefce8;  --lavender-100: #fef9c3;  --lavender-200: #fef08a;
+  --lavender-300: #fde047;  --lavender-400: #eab308;
+  --peach-50: #fff7ed;  --peach-100: #ffedd5;  --peach-200: #fed7aa;  --peach-300: #fdba74;
+  --coral-50: #fef2f2;  --coral-100: #fee2e2;  --coral-200: #fecaca;
+  --text-primary: #431407;  --text-secondary: #7c2d12;  --text-muted: #c2410c;
+  --bg-body: linear-gradient(160deg, #fff7ed 0%, #fefce8 30%, #fef2f2 60%, #fff7ed 100%);
+  --bg-card: #fffcf5;  --bg-hover: #fff7ed;
+  --border-light: #fed7aa;  --border-accent: #fb923c;
+  --shadow-sm: 0 1px 3px rgba(249,115,22,0.06);
+  --shadow-md: 0 4px 12px rgba(249,115,22,0.1);
+  --shadow-lg: 0 8px 24px rgba(249,115,22,0.14);
+  --radius-sm: 12px;  --radius-md: 16px;  --radius-lg: 20px;
+  --accent-gradient: linear-gradient(135deg, #f97316, #ef4444);
+  --header-gradient: linear-gradient(135deg, #ffedd5, #fee2e2);
+  --header-border: #fb923c;
+  --checkbox-accent: #f97316;
+  --btn-primary-bg: linear-gradient(135deg, #f97316, #ef4444);
+  --btn-primary-shadow: rgba(249,115,22,0.25);
+  --btn-danger-bg: linear-gradient(135deg, #dc2626, #f97316);
+  --section-title-color: #ea580c;
+  --section-border: #ffedd5;
+  --input-focus-border: #fb923c;
+  --input-focus-shadow: rgba(251,146,60,0.15);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   THEME: Nature (Day Mode — Forest & Meadow)
+   Soft greens, warm earth tones, sky blues
+   ═══════════════════════════════════════════════════════════════ */
+[data-theme="nature"] {
+  --sky-50: #f0fdf4;  --sky-100: #dcfce7;  --sky-200: #bbf7d0;
+  --sky-300: #86efac;  --sky-400: #22c55e;  --sky-500: #16a34a;  --sky-600: #15803d;
+  --mint-50: #ecfdf5;  --mint-100: #d1fae5;  --mint-200: #a7f3d0;
+  --mint-300: #6ee7b7;  --mint-400: #34d399;
+  --lavender-50: #eff6ff;  --lavender-100: #dbeafe;  --lavender-200: #bfdbfe;
+  --lavender-300: #93c5fd;  --lavender-400: #3b82f6;
+  --peach-50: #fefce8;  --peach-100: #fef9c3;  --peach-200: #fde68a;  --peach-300: #fcd34d;
+  --coral-50: #fff7ed;  --coral-100: #ffedd5;  --coral-200: #fed7aa;
+  --text-primary: #14532d;  --text-secondary: #166534;  --text-muted: #6b9e7a;
+  --bg-body: linear-gradient(160deg, #f0fdf4 0%, #ecfdf5 35%, #eff6ff 65%, #fefce8 100%);
+  --bg-card: #fafff8;  --bg-hover: #f0fdf4;
+  --border-light: #bbf7d0;  --border-accent: #86efac;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(22,163,74,0.08);
+  --shadow-lg: 0 8px 24px rgba(22,163,74,0.12);
+  --radius-sm: 10px;  --radius-md: 14px;  --radius-lg: 18px;
+  --accent-gradient: linear-gradient(135deg, #22c55e, #3b82f6);
+  --header-gradient: linear-gradient(135deg, #dcfce7, #dbeafe);
+  --header-border: #22c55e;
+  --checkbox-accent: #22c55e;
+  --btn-primary-bg: linear-gradient(135deg, #22c55e, #3b82f6);
+  --btn-primary-shadow: rgba(22,197,94,0.25);
+  --btn-danger-bg: linear-gradient(135deg, #ef4444, #f97316);
+  --section-title-color: #15803d;
+  --section-border: #dcfce7;
+  --input-focus-border: #22c55e;
+  --input-focus-shadow: rgba(34,197,94,0.15);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   THEME: Zoo (Safari Adventure — Warm Savanna)
+   Golden amber, warm brown, safari green
+   ═══════════════════════════════════════════════════════════════ */
+[data-theme="zoo"] {
+  --sky-50: #fffbeb;  --sky-100: #fef3c7;  --sky-200: #fde68a;
+  --sky-300: #fcd34d;  --sky-400: #fbbf24;  --sky-500: #f59e0b;  --sky-600: #d97706;
+  --mint-50: #f0fdf4;  --mint-100: #dcfce7;  --mint-200: #bbf7d0;
+  --mint-300: #86efac;  --mint-400: #4ade80;
+  --lavender-50: #fef7ed;  --lavender-100: #fdecd4;  --lavender-200: #fbd5a8;
+  --lavender-300: #f5b06a;  --lavender-400: #ea8c3a;
+  --peach-50: #fffbeb;  --peach-100: #fef3c7;  --peach-200: #fde68a;  --peach-300: #fcd34d;
+  --coral-50: #fff7ed;  --coral-100: #ffedd5;  --coral-200: #fed7aa;
+  --text-primary: #451a03;  --text-secondary: #78350f;  --text-muted: #a16207;
+  --bg-body: linear-gradient(160deg, #fffbeb 0%, #fef3c7 30%, #f0fdf4 60%, #fef7ed 100%);
+  --bg-card: #fffef5;  --bg-hover: #fffbeb;
+  --border-light: #fde68a;  --border-accent: #fbbf24;
+  --shadow-sm: 0 1px 3px rgba(245,158,11,0.06);
+  --shadow-md: 0 4px 12px rgba(245,158,11,0.1);
+  --shadow-lg: 0 8px 24px rgba(245,158,11,0.14);
+  --radius-sm: 12px;  --radius-md: 16px;  --radius-lg: 20px;
+  --accent-gradient: linear-gradient(135deg, #f59e0b, #4ade80);
+  --header-gradient: linear-gradient(135deg, #fef3c7, #dcfce7);
+  --header-border: #fbbf24;
+  --checkbox-accent: #f59e0b;
+  --btn-primary-bg: linear-gradient(135deg, #f59e0b, #4ade80);
+  --btn-primary-shadow: rgba(245,158,11,0.25);
+  --btn-danger-bg: linear-gradient(135deg, #ef4444, #f97316);
+  --section-title-color: #d97706;
+  --section-border: #fef3c7;
+  --input-focus-border: #fbbf24;
+  --input-focus-shadow: rgba(251,191,36,0.15);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   THEME: Dinosaur (Kids — Jurassic Fun)
+   Earthy greens, volcanic orange, fossil brown
+   ═══════════════════════════════════════════════════════════════ */
+[data-theme="dino"] {
+  --sky-50: #f7fee7;  --sky-100: #ecfccb;  --sky-200: #d9f99d;
+  --sky-300: #bef264;  --sky-400: #a3e635;  --sky-500: #84cc16;  --sky-600: #65a30d;
+  --mint-50: #fefce8;  --mint-100: #fef9c3;  --mint-200: #fef08a;
+  --mint-300: #fde047;  --mint-400: #facc15;
+  --lavender-50: #fff7ed;  --lavender-100: #ffedd5;  --lavender-200: #fed7aa;
+  --lavender-300: #fdba74;  --lavender-400: #f97316;
+  --peach-50: #fefce8;  --peach-100: #fef9c3;  --peach-200: #fde68a;  --peach-300: #fcd34d;
+  --coral-50: #fff7ed;  --coral-100: #ffedd5;  --coral-200: #fed7aa;
+  --text-primary: #1a2e05;  --text-secondary: #3f6212;  --text-muted: #84a63c;
+  --bg-body: linear-gradient(160deg, #f7fee7 0%, #fefce8 35%, #ecfccb 65%, #fff7ed 100%);
+  --bg-card: #fffef5;  --bg-hover: #f7fee7;
+  --border-light: #d9e8b4;  --border-accent: #bef264;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 12px rgba(101,163,13,0.1);
+  --shadow-lg: 0 8px 24px rgba(101,163,13,0.15);
+  --radius-sm: 14px;  --radius-md: 18px;  --radius-lg: 22px;
+  --accent-gradient: linear-gradient(135deg, #84cc16, #f97316);
+  --header-gradient: linear-gradient(135deg, #ecfccb, #ffedd5);
+  --header-border: #a3e635;
+  --checkbox-accent: #84cc16;
+  --btn-primary-bg: linear-gradient(135deg, #84cc16, #f97316);
+  --btn-primary-shadow: rgba(132,204,22,0.3);
+  --btn-danger-bg: linear-gradient(135deg, #ef4444, #f97316);
+  --section-title-color: #65a30d;
+  --section-border: #ecfccb;
+  --input-focus-border: #a3e635;
+  --input-focus-shadow: rgba(163,230,53,0.2);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   GLOBAL STYLES (theme-aware via CSS variables)
+   ═══════════════════════════════════════════════════════════════ */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--bg-body);
+  min-height: 100vh;
+  line-height: 1.6;
+  transition: background 0.4s ease, color 0.3s ease;
+}
+
+/* ─── DevExtreme Overrides ─── */
+.dx-widget {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif !important;
+  color: var(--text-primary) !important;
+}
+
+.dx-datagrid .dx-header-row {
+  background: var(--header-gradient) !important;
+  color: var(--text-primary) !important;
+}
+
+.dx-datagrid .dx-header-row td {
+  border-bottom: 2px solid var(--header-border) !important;
+  font-weight: 600 !important;
+  padding: 10px 12px !important;
+  color: var(--text-primary) !important;
+}
+
+.dx-datagrid .dx-row-alt td {
+  background-color: var(--sky-50) !important;
+}
+
+.dx-datagrid .dx-data-row td {
+  background-color: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  transition: background 0.15s;
+}
+
+.dx-datagrid .dx-data-row:hover td {
+  background-color: var(--bg-hover) !important;
+}
+
+.dx-datagrid .dx-datagrid-borders > .dx-datagrid-rowsview,
+.dx-datagrid .dx-datagrid-borders > .dx-datagrid-headers {
+  border-color: var(--border-light) !important;
+}
+
+.dx-datagrid-borders .dx-datagrid-content .dx-datagrid-table td {
+  border-color: var(--border-light) !important;
+}
+
+.dx-datagrid {
+  border-radius: var(--radius-sm) !important;
+  overflow: hidden;
+  background: var(--bg-card) !important;
+}
+
+.dx-datagrid-rowsview {
+  background: var(--bg-card) !important;
+}
+
+.dx-datagrid .dx-group-panel-message {
+  color: var(--text-muted) !important;
+}
+
+/* DevExtreme inputs */
+.dx-selectbox .dx-texteditor-input,
+.dx-textbox .dx-texteditor-input {
+  color: var(--text-primary) !important;
+  background: var(--bg-card) !important;
+}
+
+.dx-selectbox .dx-texteditor-container,
+.dx-textbox .dx-texteditor-container {
+  background: var(--bg-card) !important;
+  border-color: var(--border-light) !important;
+}
+
+.dx-selectbox.dx-state-focused .dx-texteditor-container,
+.dx-textbox.dx-state-focused .dx-texteditor-container {
+  border-color: var(--input-focus-border) !important;
+}
+
+.dx-switch.dx-state-hover .dx-switch-container {
+  border-color: var(--sky-300) !important;
+}
+
+.dx-switch-on-value .dx-switch-handle::before {
+  background-color: var(--checkbox-accent) !important;
+}
+
+.dx-switch-on-value .dx-switch-container::before {
+  background-color: var(--sky-200) !important;
+}
+
+.dx-checkbox-icon {
+  border-color: var(--border-light) !important;
+  background: var(--bg-card) !important;
+}
+
+.dx-checkbox-checked .dx-checkbox-icon {
+  background-color: var(--checkbox-accent) !important;
+  border-color: var(--checkbox-accent) !important;
+}
+
+/* DevExtreme popup/overlay */
+.dx-overlay-content {
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+}
+
+.dx-popup-title {
+  color: var(--text-primary) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--sky-50); border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: var(--sky-200); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--sky-300); }

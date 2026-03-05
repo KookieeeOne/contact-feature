@@ -1,0 +1,61 @@
+.contact-details-page {
+  padding: 24px 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 3px solid var(--peach-200);
+}
+
+.page-header h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.page-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-back {
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.btn-back:hover {
+  background: var(--sky-50);
+  border-color: var(--sky-300);
+}
+
+.theme-mascot {
+  font-size: 30px;
+  line-height: 1;
+}
+
+/* Make all child components fill the same width */
+:host ::ng-deep app-contact-form,
+:host ::ng-deep app-address-list,
+:host ::ng-deep app-contact-person-list {
+  display: block;
+  width: 100%;
+}

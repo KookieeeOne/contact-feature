@@ -1,0 +1,169 @@
+<div class="contact-listing-page">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="page-title-row">
+      <span class="theme-mascot" *ngIf="themeService.currentTheme === 'pastel'">🌈</span>
+      <span class="theme-mascot" *ngIf="themeService.currentTheme === 'royal'">👑</span>
+      <span class="theme-mascot" *ngIf="themeService.currentTheme === 'food'">🍕</span>
+      <span class="theme-mascot" *ngIf="themeService.currentTheme === 'nature'">🌿</span>
+      <span class="theme-mascot" *ngIf="themeService.currentTheme === 'zoo'">🦁</span>
+      <span class="theme-mascot" *ngIf="themeService.currentTheme === 'dino'">🦕</span>
+      <h2>Contacts</h2>
+    </div>
+    <div class="page-actions">
+      <div class="export-dropdown theme-dropdown">
+        <button class="btn btn-secondary" (click)="toggleThemeMenu()">
+          🎨 {{ currentThemeIcon }} {{ currentThemeLabel }} <span class="caret">▾</span>
+        </button>
+        <div class="export-menu" *ngIf="showThemeMenu">
+          <button *ngFor="let t of themeOptions" class="export-menu-item"
+                  [class.active]="t.id === themeService.currentTheme"
+                  (click)="selectTheme(t.id)">{{ t.icon }} {{ t.label }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="summary-cards">
+    <div class="summary-card sc-total">
+      <div class="sc-icon">👥</div>
+      <div class="sc-info">
+        <div class="sc-value">{{ dashStats.total }}</div>
+        <div class="sc-label">Total</div>
+      </div>
+    </div>
+    <div class="summary-card sc-status">
+      <div class="sc-pair">
+        <div class="sc-pair-item">
+          <div class="sc-value sc-val-active">{{ dashStats.active }}</div>
+          <div class="sc-label">Active</div>
+        </div>
+        <div class="sc-pair-divider"></div>
+        <div class="sc-pair-item">
+          <div class="sc-value sc-val-inactive">{{ dashStats.inactive }}</div>
+          <div class="sc-label">Inactive</div>
+        </div>
+      </div>
+      <div class="sc-pair-title">Status</div>
+    </div>
+    <div class="summary-card sc-type">
+      <div class="sc-pair">
+        <div class="sc-pair-item">
+          <div class="sc-value sc-val-individual">{{ dashStats.individuals }}</div>
+          <div class="sc-label">Individual</div>
+        </div>
+        <div class="sc-pair-divider"></div>
+        <div class="sc-pair-item">
+          <div class="sc-value sc-val-business">{{ dashStats.businesses }}</div>
+          <div class="sc-label">Business</div>
+        </div>
+      </div>
+      <div class="sc-pair-title">Type</div>
+    </div>
+    <div class="summary-card sc-role">
+      <div class="sc-pair">
+        <div class="sc-pair-item">
+          <div class="sc-value sc-val-customer">{{ dashStats.customers }}</div>
+          <div class="sc-label">Customer</div>
+        </div>
+        <div class="sc-pair-divider"></div>
+        <div class="sc-pair-item">
+          <div class="sc-value sc-val-supplier">{{ dashStats.suppliers }}</div>
+          <div class="sc-label">Supplier</div>
+        </div>
+      </div>
+      <div class="sc-pair-title">Role</div>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <app-contact-filters
+    [filters]="filters"
+    (onFilterChange)="handleFilterChange($event)"
+    (onSearch)="handleSearch()"
+    (onRefresh)="handleRefresh()">
+  </app-contact-filters>
+
+  <!-- Action Bar -->
+  <div class="action-bar">
+    <span class="result-count">{{ pagination.total }} contact{{ pagination.total !== 1 ? 's' : '' }}</span>
+    <div class="action-bar-right">
+      <button class="btn btn-primary" (click)="onAddNew()">➕ Add New</button>
+      <div class="export-dropdown export-btn-dropdown">
+        <button class="btn btn-secondary" (click)="toggleExportMenu()">
+          📥 Export <span class="caret">▾</span>
+        </button>
+        <div class="export-menu" *ngIf="showExportMenu">
+          <button class="export-menu-item" (click)="onExport('excel')">📊 Excel</button>
+          <button class="export-menu-item" (click)="onExport('csv')">📄 CSV</button>
+          <button class="export-menu-item" (click)="onExport('pdf')">📕 PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Selection Bar -->
+  <div class="selection-bar" *ngIf="selectedContacts.length > 0">
+    <span>{{ selectedContacts.length }} selected</span>
+    <div class="selection-actions">
+      <button class="btn btn-sm btn-secondary" (click)="setSelectedActive(true)">✅ Active</button>
+      <button class="btn btn-sm btn-secondary" (click)="setSelectedActive(false)">⏸️ Inactive</button>
+      <button class="btn btn-sm btn-secondary" (click)="exportSelected()">📥 Export</button>
+      <button class="btn btn-sm btn-danger" (click)="deleteSelected()">🗑️ Delete</button>
+    </div>
+  </div>
+
+  <!-- Grid -->
+  <app-contact-grid
+    [contacts]="contacts"
+    [pagination]="pagination"
+    [gridConfig]="gridConfig"
+    (onPageChange)="handlePageChange($event)"
+    (onViewEdit)="handleViewEdit($event)"
+    (onDelete)="handleDelete($event)"
+    (onSelectionChange)="handleSelectionChange($event)"
+    (onColumnReorder)="handleColumnReorder($event)"
+    (onGroupChange)="handleGroupChange($event)">
+  </app-contact-grid>
+
+  <!-- Delete Dialog -->
+  <div class="dialog-overlay" *ngIf="showDeleteDialog">
+    <div class="dialog">
+      <h3>Confirm Delete</h3>
+      <p *ngIf="!deleteError">Delete {{ deleteCount > 1 ? deleteCount + ' contacts' : 'this contact' }}?</p>
+      <p *ngIf="deleteError" class="error-message">{{ deleteError }}</p>
+      <div class="dialog-actions">
+        <button class="btn btn-danger" *ngIf="!deleteError" (click)="confirmDelete()">Delete</button>
+        <button class="btn btn-secondary" (click)="cancelDelete()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export Dialog -->
+  <div class="dialog-overlay" *ngIf="showExportDialog">
+    <div class="dialog">
+      <h3>Export as {{ exportFormat | uppercase }}</h3>
+      <div class="export-option">
+        <label>Scope</label>
+        <div class="radio-group">
+          <label><input type="radio" name="exportScope" value="selected" [checked]="exportScope === 'selected'" (change)="exportScope = 'selected'" [disabled]="selectedContacts.length === 0" /> Selected ({{ selectedContacts.length }})</label>
+          <label><input type="radio" name="exportScope" value="filtered" [checked]="exportScope === 'filtered'" (change)="exportScope = 'filtered'" /> Filtered</label>
+          <label><input type="radio" name="exportScope" value="all" [checked]="exportScope === 'all'" (change)="exportScope = 'all'" /> All</label>
+        </div>
+      </div>
+      <div class="export-option">
+        <label>Content</label>
+        <div class="radio-group">
+          <label><input type="radio" name="exportContent" value="grid-only" [checked]="exportContent === 'grid-only'" (change)="exportContent = 'grid-only'" /> Grid only</label>
+          <label><input type="radio" name="exportContent" value="grid-with-details" [checked]="exportContent === 'grid-with-details'" (change)="exportContent = 'grid-with-details'" /> With details</label>
+        </div>
+      </div>
+      <p *ngIf="exportError" class="error-message">{{ exportError }}</p>
+      <div class="dialog-actions">
+        <button class="btn btn-primary" (click)="confirmExport()" [disabled]="exporting">{{ exporting ? 'Exporting...' : 'Export' }}</button>
+        <button class="btn btn-secondary" (click)="cancelExport()" [disabled]="exporting">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>

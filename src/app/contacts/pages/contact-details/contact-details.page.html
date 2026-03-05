@@ -1,0 +1,42 @@
+<div class="contact-details-page">
+  <div class="page-header">
+    <div class="page-title-row">
+      <button class="btn-back" (click)="handleCancel()" title="Back to Contacts">←</button>
+      <span class="theme-mascot" *ngIf="themeService.currentTheme === 'pastel'">🌈</span>
+      <span class="theme-mascot" *ngIf="themeService.currentTheme === 'royal'">👑</span>
+      <span class="theme-mascot" *ngIf="themeService.currentTheme === 'food'">🍕</span>
+      <span class="theme-mascot" *ngIf="themeService.currentTheme === 'nature'">🌿</span>
+      <span class="theme-mascot" *ngIf="themeService.currentTheme === 'zoo'">🦁</span>
+      <span class="theme-mascot" *ngIf="themeService.currentTheme === 'dino'">🦕</span>
+      <h2>{{ pageTitle }}</h2>
+    </div>
+  </div>
+
+  <app-contact-form
+    [contact]="contact"
+    [mode]="mode"
+    [contactType]="contactType"
+    (onSubmit)="handleSubmit($event)"
+    (onCancel)="handleCancel()"
+    (onTypeChange)="handleTypeChange($event)">
+  </app-contact-form>
+
+  <app-address-list
+    *ngIf="contact"
+    [addresses]="contact.addresses"
+    [readonly]="mode === 'view'"
+    (onAdd)="handleAddAddress($event)"
+    (onRemove)="handleRemoveAddress($event)"
+    (onUpdate)="handleUpdateAddress($event)"
+    (onSetPrimary)="handleSetPrimary($event)">
+  </app-address-list>
+
+  <app-contact-person-list
+    *ngIf="contact && contactType === 'business'"
+    [contactPersons]="contact.contactPersons"
+    [readonly]="mode === 'view'"
+    (onAdd)="handleAddContactPerson($event)"
+    (onRemove)="handleRemoveContactPerson($event)"
+    (onUpdate)="handleUpdateContactPerson($event)">
+  </app-contact-person-list>
+</div>

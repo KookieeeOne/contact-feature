@@ -1,0 +1,46 @@
+<div class="contact-person-list">
+  <div class="list-header">
+    <h4>Contact Persons</h4>
+    <button type="button" class="btn btn-sm btn-add" (click)="addPerson()" *ngIf="!readonly">
+      + Add Contact Person
+    </button>
+  </div>
+
+  <div class="person-item" *ngFor="let person of contactPersons; let i = index"
+       [class.expanded]="expandedIndex === i">
+    <div class="person-header" (click)="toggleExpand(i)">
+      <span class="person-label">{{ getPersonLabel(person, i) }}</span>
+      <span class="expand-icon">{{ expandedIndex === i ? '▼' : '▶' }}</span>
+    </div>
+
+    <div class="person-body" *ngIf="expandedIndex === i">
+      <div class="form-group">
+        <label>Name</label>
+        <input [value]="person.name" (input)="updateField(i, 'name', $event.target.value)"
+               [readonly]="readonly" />
+      </div>
+      <div class="form-group">
+        <label>Designation</label>
+        <input [value]="person.designation || ''" (input)="updateField(i, 'designation', $event.target.value)"
+               [readonly]="readonly" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email</label>
+          <input [value]="person.email || ''" (input)="updateField(i, 'email', $event.target.value)"
+                 type="email" [readonly]="readonly" />
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input [value]="person.phone || ''" (input)="updateField(i, 'phone', $event.target.value)"
+                 type="tel" [readonly]="readonly" />
+        </div>
+      </div>
+      <div class="person-actions" *ngIf="!readonly">
+        <button type="button" class="btn btn-sm btn-danger" (click)="removePerson(i)">Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="empty-message" *ngIf="contactPersons.length === 0">No contact persons added yet.</p>
+</div>

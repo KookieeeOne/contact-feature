@@ -1,0 +1,226 @@
+.contact-form {
+  width: 100%;
+  background: var(--bg-card);
+  padding: 24px 28px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  border: 2px solid var(--border-light);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+/* ─── Top Bar ─── */
+.form-top-bar {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--section-border);
+}
+
+.form-group-type { min-width: 180px; }
+
+.form-group-status {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.status-pill {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.status-pill.active {
+  background: var(--mint-100);
+  color: #15803d;
+  border: 1px solid var(--mint-300);
+}
+
+.status-pill.inactive {
+  background: #f1f5f9;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
+}
+
+/* ─── Two Column Layout ─── */
+.form-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+@media (max-width: 900px) {
+  .form-columns { grid-template-columns: 1fr; }
+}
+
+.form-col {
+  min-width: 0;
+}
+
+.form-section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--section-title-color);
+  margin: 20px 0 10px 0;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--section-border);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-col .form-section-title:first-child {
+  margin-top: 0;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.form-row .form-group { flex: 1; }
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 700;
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border: 2px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--input-focus-border);
+  box-shadow: 0 0 0 3px var(--input-focus-shadow);
+}
+
+.form-group input[readonly],
+.form-group textarea[readonly] {
+  background-color: var(--sky-50);
+  color: var(--text-muted);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 2px solid var(--border-light);
+}
+
+.btn {
+  padding: 10px 22px;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--btn-primary-bg);
+  color: #fff;
+  box-shadow: 0 3px 10px var(--btn-primary-shadow);
+}
+.btn-primary:hover {
+  box-shadow: 0 5px 16px var(--btn-primary-shadow);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--section-title-color);
+  border: 2px solid var(--border-light);
+}
+.btn-secondary:hover {
+  background: var(--bg-hover);
+  border-color: var(--sky-300);
+}
+
+.error-message {
+  color: #dc2626;
+  font-size: 11px;
+  margin-top: 3px;
+  display: block;
+}
+
+.checkbox-group-inline {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 8px 16px;
+  background: var(--sky-50);
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-light);
+  margin-bottom: 14px;
+  height: 38px;
+}
+
+.checkbox-group-inline label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 13px;
+  margin-bottom: 0;
+}
+
+.checkbox-group-inline input[type="checkbox"] {
+  accent-color: var(--checkbox-accent);
+  width: 16px;
+  height: 16px;
+}
+
+
+.checkbox-group-block label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.checkbox-group-block input[type="checkbox"] {
+  accent-color: var(--checkbox-accent);
+  width: 16px;
+  height: 16px;
+}

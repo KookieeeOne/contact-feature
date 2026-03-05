@@ -1,0 +1,71 @@
+<div class="contact-grid">
+  <dx-data-grid
+    [dataSource]="contacts"
+    [allowColumnReordering]="gridConfig.allowColumnReordering"
+    [allowColumnResizing]="true"
+    columnResizingMode="widget"
+    [columnChooser]="{ enabled: gridConfig.columnChooserEnabled }"
+    [groupPanel]="{ visible: gridConfig.allowGrouping }"
+    [rowAlternationEnabled]="true"
+    [showBorders]="false"
+    (onOptionChanged)="handleColumnReorder($event)"
+    (onSelectionChanged)="handleSelectionChanged($event)"
+    keyExpr="id">
+
+    <dxo-selection mode="multiple" showCheckBoxesMode="always"></dxo-selection>
+    <dxo-sorting mode="multiple"></dxo-sorting>
+
+    <dxi-column dataField="type" caption="Type" [width]="120" cellTemplate="typeTemplate" alignment="center" [allowSorting]="true"></dxi-column>
+    <dxi-column dataField="displayName" caption="Name" [minWidth]="200" [allowSorting]="true" sortOrder="asc"></dxi-column>
+    <dxi-column dataField="email" caption="Email" [minWidth]="200" [allowSorting]="true"></dxi-column>
+    <dxi-column dataField="phone" caption="Phone" [width]="150" [allowSorting]="true"></dxi-column>
+    <dxi-column dataField="isCustomer" caption="Customer" [width]="100" cellTemplate="customerTemplate" alignment="center" [allowSorting]="true" dataType="boolean"></dxi-column>
+    <dxi-column dataField="isSupplier" caption="Supplier" [width]="100" cellTemplate="supplierTemplate" alignment="center" [allowSorting]="true" dataType="boolean"></dxi-column>
+    <dxi-column dataField="isActive" caption="Status" [width]="120" cellTemplate="statusTemplate" alignment="center" [allowSorting]="true" dataType="boolean"></dxi-column>
+    <dxi-column caption="Action" cellTemplate="actionTemplate" [width]="100" [allowReordering]="false" [allowGrouping]="false" [allowHiding]="false" [allowResizing]="false" [allowSorting]="false" alignment="center"></dxi-column>
+    <dxi-column dataField="connectStatus" caption="Connect" [visible]="false"></dxi-column>
+
+    <dxo-grouping [autoExpandAll]="true"></dxo-grouping>
+    <dxo-group-panel [visible]="gridConfig.allowGrouping" [emptyPanelText]="'Drag a column header here to group'"></dxo-group-panel>
+    <dxo-column-chooser [enabled]="gridConfig.columnChooserEnabled" mode="select"></dxo-column-chooser>
+
+    <div *dxTemplate="let data of 'typeTemplate'">
+      <span class="type-badge" [ngClass]="'type-' + data.value">
+        <span class="type-icon">{{ data.value === 'individual' ? '👤' : '🏢' }}</span>
+        {{ data.value | titlecase }}
+      </span>
+    </div>
+    <div *dxTemplate="let data of 'customerTemplate'">
+      <span *ngIf="data.value" class="tick-yes">✔</span>
+      <span *ngIf="!data.value" class="tick-no">—</span>
+    </div>
+    <div *dxTemplate="let data of 'supplierTemplate'">
+      <span *ngIf="data.value" class="tick-yes">✔</span>
+      <span *ngIf="!data.value" class="tick-no">—</span>
+    </div>
+    <div *dxTemplate="let data of 'statusTemplate'">
+      <span class="status-badge" [ngClass]="data.value ? 'status-active' : 'status-inactive'">
+        {{ data.value ? '● Active' : '○ Inactive' }}
+      </span>
+    </div>
+    <div *dxTemplate="let data of 'actionTemplate'">
+      <button class="btn-action" (click)="viewEdit(data.data)" title="Edit">✏️</button>
+      <button class="btn-action btn-action-delete" (click)="deleteContact(data.data)" title="Delete">🗑️</button>
+    </div>
+
+    <dxo-paging [enabled]="false"></dxo-paging>
+  </dx-data-grid>
+
+  <!-- Custom pagination controls -->
+  <div class="pagination-controls" *ngIf="pagination.totalPages > 1">
+    <button class="btn-page" [disabled]="pagination.page <= 1" (click)="goToPage(pagination.page - 1)">← Prev</button>
+    <button
+      *ngFor="let p of pages"
+      class="btn-page"
+      [class.active]="p === pagination.page"
+      (click)="goToPage(p)">
+      {{ p }}
+    </button>
+    <button class="btn-page" [disabled]="pagination.page >= pagination.totalPages" (click)="goToPage(pagination.page + 1)">Next →</button>
+  </div>
+</div>
